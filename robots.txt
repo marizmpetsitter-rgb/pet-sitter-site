@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marizmpetsitter.com.br/sitemap.xml
