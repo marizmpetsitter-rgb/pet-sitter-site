@@ -4,31 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pet Sitter | [Nome da marca]</title>
-  <meta name="description" content="Pet sitter em [cidade]: visitas, passeios e hospedagem em casa, com relatório a cada atendimento.">
+  <meta name="description" content="Pet sitter em [cidade]: visitas, passeios e hospedagem em casa, com relatório com fotos a cada atendimento.">
   <style>
     :root {
-      --bg: #fdf9f5;
-      --text: #231c18;
-      --muted: #6e625a;
+      --bg: #fff9f4;
+      --bg-2: #fdf0e6;
+      --text: #2a1f1b;
+      --muted: #6f625b;
       --brand: #e8642c;
       --brand-dark: #b8461a;
       --plum: #3b1f3f;
+      --plum-2: #5a2a4e;
       --card: #ffffff;
-      --line: #eee4d9;
+      --line: #f0e3d7;
       --ok: #2f7d4f;
+      --shadow: 0 10px 30px rgba(59, 31, 63, .08);
+      --radius: 22px;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #17120f; --text: #f5eee7; --muted: #c2b5a8;
-        --brand: #f58a55; --brand-dark: #ffb088; --plum: #2a1630;
-        --card: #221b17; --line: #3a302a; --ok: #6fcf97;
+        --bg: #17120f; --bg-2: #1f1813; --text: #f5eee7; --muted: #c2b5a8;
+        --brand: #f58a55; --brand-dark: #ffb088; --plum: #2a1630; --plum-2: #3d2144;
+        --card: #221b17; --line: #3a302a; --ok: #6fcf97; --shadow: none;
       }
     }
     :root[data-theme="dark"] {
-      --bg: #17120f; --text: #f5eee7; --muted: #c2b5a8;
-      --brand: #f58a55; --brand-dark: #ffb088; --plum: #2a1630;
-      --card: #221b17; --line: #3a302a; --ok: #6fcf97;
+      --bg: #17120f; --bg-2: #1f1813; --text: #f5eee7; --muted: #c2b5a8;
+      --brand: #f58a55; --brand-dark: #ffb088; --plum: #2a1630; --plum-2: #3d2144;
+      --card: #221b17; --line: #3a302a; --ok: #6fcf97; --shadow: none;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -37,206 +42,472 @@
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
-      padding-bottom: 72px;
+      padding-bottom: 76px;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .eyebrow {
+      display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--brand-dark); background: var(--bg-2);
+      padding: 6px 12px; border-radius: 999px; margin: 0 0 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+      background: var(--brand); color: #fff; text-decoration: none;
+      padding: 14px 24px; border-radius: 999px; font-weight: 700;
+      box-shadow: 0 10px 24px rgba(232, 100, 44, .35);
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(232, 100, 44, .4); }
+    .btn.light { background: #fff; color: var(--brand-dark); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+    .btn.outline { background: transparent; color: var(--text); box-shadow: none; border: 2px solid var(--line); }
+    .btn.outline:hover { border-color: var(--brand); }
+
+    /* Header */
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: saturate(1.4) blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px; background: var(--brand);
+      display: grid; place-items: center;
+    }
+    .nav .links { display: flex; align-items: center; gap: 22px; }
+    .nav .links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: .95rem; }
+    .nav .links a:hover { color: var(--text); }
+    .nav .btn { padding: 10px 18px; font-size: .95rem; box-shadow: none; }
 
     /* Hero */
     .hero {
-      color: #fff;
+      position: relative; overflow: hidden;
       background:
-        radial-gradient(circle at 88% 12%, rgba(255, 190, 120, .35), transparent 40%),
-        radial-gradient(circle at 8% 92%, rgba(232, 100, 44, .45), transparent 45%),
-        linear-gradient(135deg, var(--plum) 0%, #5a2a4e 55%, var(--brand-dark) 100%);
-      padding: 28px 0 110px;
+        radial-gradient(900px 420px at 92% -10%, rgba(255, 183, 120, .45), transparent 60%),
+        radial-gradient(700px 380px at -10% 110%, rgba(232, 100, 44, .18), transparent 60%),
+        linear-gradient(180deg, var(--bg-2), var(--bg));
+      padding: 72px 0 96px;
     }
-    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; }
-    .nav .links a { color: #fff; text-decoration: none; margin-left: 18px; opacity: .9; font-weight: 500; }
-    .hero-body { padding: 56px 0 0; max-width: 680px; }
-    .hero h1 { font-size: clamp(2.1rem, 6vw, 3.5rem); line-height: 1.1; margin: 0 0 14px; }
-    .hero .lead { font-size: 1.15rem; opacity: .95; margin: 0 0 26px; }
-    .btn {
-      display: inline-block; background: #fff; color: var(--brand-dark);
-      text-decoration: none; padding: 14px 26px; border-radius: 999px;
-      font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.05;
+      letter-spacing: -.02em; margin: 0 0 18px;
     }
-    .btn.ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.6); box-shadow: none; margin-left: 8px; }
+    .hero h1 em { font-style: normal; color: var(--brand); }
+    .hero .lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 28px; max-width: 560px; }
+    .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .proof {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 28px;
+      color: var(--muted); font-size: .95rem; font-weight: 600;
+    }
+    .proof span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Report mockup (shows the service, labelled as example) */
+    .report {
+      background: var(--card); border: 1px solid var(--line); border-radius: 26px;
+      box-shadow: 0 30px 60px rgba(59, 31, 63, .16); padding: 22px; position: relative;
+      transform: rotate(1.5deg);
+    }
+    .report-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .avatar {
+      width: 52px; height: 52px; border-radius: 16px;
+      background: linear-gradient(135deg, #f7c59f, var(--brand));
+      display: grid; place-items: center; flex: none;
+    }
+    .report-top strong { display: block; }
+    .report-top small { color: var(--muted); }
+    .photo {
+      height: 160px; border-radius: 18px; margin-bottom: 14px;
+      background: repeating-linear-gradient(135deg, var(--bg-2) 0 12px, var(--line) 12px 24px);
+      display: grid; place-items: center; color: var(--muted); font-size: .85rem; font-style: italic;
+    }
+    .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .checks li {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg); border-radius: 12px; padding: 10px 14px; font-weight: 600; font-size: .95rem;
+    }
+    .checks li b { color: var(--ok); font-weight: 700; }
+    .badge-example {
+      position: absolute; top: -12px; right: 16px; background: var(--plum); color: #fff;
+      font-size: .75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
 
     /* Service chooser (floats over hero edge) */
     .chooser {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-      margin-top: -70px;
-      box-shadow: 0 18px 40px rgba(0,0,0,.12);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      position: relative; z-index: 2; margin-top: -56px;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px; box-shadow: 0 24px 50px rgba(59, 31, 63, .14);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
     }
     .chip {
-      display: block; text-decoration: none; color: inherit;
-      border: 1px solid var(--line); border-radius: 14px; padding: 14px;
-      transition: border-color .2s, transform .2s;
+      display: flex; gap: 14px; align-items: center; text-decoration: none;
+      padding: 16px; border-radius: 16px; transition: background .2s, transform .2s;
     }
-    .chip:hover { border-color: var(--brand); transform: translateY(-2px); }
+    .chip:hover { background: var(--bg-2); transform: translateY(-2px); }
+    .chip .ico { flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--bg-2); display: grid; place-items: center; }
     .chip strong { display: block; }
-    .chip span { color: var(--muted); font-size: .92rem; }
+    .chip span { color: var(--muted); font-size: .9rem; line-height: 1.35; }
 
-    /* Trust row */
+    /* Trust bar */
     .trust {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-      padding: 28px 0 0; text-align: center;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      padding: 44px 0 0; text-align: center;
     }
     .trust div { color: var(--muted); font-size: .95rem; }
-    .trust strong { display: block; font-size: 1.4rem; color: var(--brand); }
+    .trust strong { display: block; font-size: 1.9rem; color: var(--brand); letter-spacing: -.02em; line-height: 1.1; }
 
-    section { padding: 52px 0 0; }
-    h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); margin: 0 0 8px; }
-    .sub { color: var(--muted); margin: 0 0 22px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
-    .card p { margin: 0 0 8px; color: var(--muted); }
+    section { padding: 88px 0 0; }
+    .head { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 10px; }
+    .sub { color: var(--muted); margin: 0; font-size: 1.05rem; }
     .ph { color: var(--muted); font-style: italic; }
 
-    .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-    .steps li { counter-increment: s; position: relative; padding-left: 52px; }
-    .steps li::before {
-      content: counter(s); position: absolute; left: 0; top: 0;
-      width: 36px; height: 36px; border-radius: 50%;
-      background: var(--brand); color: #fff; font-weight: 700;
-      display: grid; place-items: center;
+    /* Services */
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .svc {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; display: flex; flex-direction: column; box-shadow: var(--shadow);
     }
+    .svc .ico { width: 56px; height: 56px; border-radius: 18px; background: var(--bg-2); display: grid; place-items: center; margin-bottom: 18px; }
+    .svc h3 { margin: 0 0 8px; font-size: 1.25rem; }
+    .svc p { margin: 0 0 16px; color: var(--muted); }
+    .svc ul { margin: 0 0 20px; padding: 0 0 0 18px; color: var(--muted); }
+    .svc ul li { margin-bottom: 4px; }
+    .svc .price { margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .svc .price small { color: var(--muted); }
+    .svc .price a { color: var(--brand-dark); font-weight: 700; text-decoration: none; }
 
-    .guarantee {
-      border: 2px dashed var(--ok); border-radius: 18px; padding: 22px;
-      display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+    /* How it works */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+    .step {
+      background: var(--card); border-radius: var(--radius); padding: 28px; border: 1px solid var(--line);
+      position: relative;
     }
-    .guarantee strong { color: var(--ok); }
+    .step .num {
+      font-size: 3rem; font-weight: 800; color: var(--bg-2); position: absolute; top: 12px; right: 20px; line-height: 1;
+    }
+    .step h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .step p { margin: 0; color: var(--muted); }
 
-    .review p { margin: 0 0 10px; }
-    .review small { color: var(--muted); }
+    /* Why trust */
+    .why {
+      background: var(--plum); color: #fff; border-radius: 30px; padding: 56px 40px;
+      position: relative; overflow: hidden;
+    }
+    .why h2 { color: #fff; }
+    .why .sub { color: rgba(255,255,255,.78); }
+    .why .head { margin-bottom: 36px; }
+    .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .why-item { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 22px; display: flex; gap: 16px; }
+    .why-item .ico { flex: none; width: 46px; height: 46px; border-radius: 14px; background: rgba(255,255,255,.12); display: grid; place-items: center; }
+    .why-item h3 { margin: 0 0 4px; font-size: 1.08rem; }
+    .why-item p { margin: 0; color: rgba(255,255,255,.78); font-size: .97rem; }
 
-    details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; }
-    summary { cursor: pointer; font-weight: 700; }
+    /* Reviews */
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .review {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow);
+    }
+    .stars { color: #f5a623; letter-spacing: 2px; margin-bottom: 10px; font-size: 1.05rem; }
+    .review p { margin: 0 0 14px; }
+    .review .who { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .92rem; }
+    .review .who i {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--bg-2); display: grid; place-items: center; font-style: normal; font-weight: 700; color: var(--brand-dark);
+    }
+    .review-note { text-align: center; color: var(--muted); font-size: .9rem; margin: 18px 0 0; }
+
+    /* Service area + FAQ */
+    .two { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+    .area {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow);
+    }
+    .area h3 { margin: 0 0 8px; }
+    .area p { color: var(--muted); margin: 0 0 14px; }
+    details {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 10px;
+    }
+    summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--brand); font-size: 1.4rem; line-height: 1; }
+    details[open] summary::after { content: "–"; }
     details p { color: var(--muted); margin: 10px 0 0; }
 
+    /* Final CTA */
     .cta {
-      margin-top: 56px; background: var(--plum); color: #fff;
-      border-radius: 22px; padding: 36px 24px; text-align: center;
+      margin-top: 88px; background: linear-gradient(135deg, var(--plum), var(--plum-2));
+      color: #fff; border-radius: 30px; padding: 56px 28px; text-align: center; position: relative; overflow: hidden;
     }
     .cta h2 { color: #fff; }
-    .cta .btn { margin-top: 6px; }
+    .cta p { color: rgba(255,255,255,.82); margin: 0 0 24px; font-size: 1.1rem; }
+    .cta .ph { color: rgba(255,255,255,.7); font-size: .95rem; margin: 18px 0 0; }
 
     .sticky {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-      background: var(--card); border-top: 1px solid var(--line);
-      padding: 10px 16px; display: none;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: var(--card); border-top: 1px solid var(--line); padding: 10px 16px; display: none;
     }
-    .sticky .btn { display: block; text-align: center; background: var(--brand); color: #fff; box-shadow: none; }
+    .sticky .btn { display: flex; width: 100%; box-shadow: none; }
 
-    footer {
-      border-top: 1px solid var(--line); margin-top: 56px; padding: 24px 0 40px;
-      color: var(--muted); font-size: .92rem; text-align: center;
+    footer { margin-top: 72px; padding: 32px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .fade { animation: rise .7s ease both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     }
 
-    @media (max-width: 720px) {
-      .chooser { grid-template-columns: 1fr; margin-top: -60px; }
-      .trust { grid-template-columns: 1fr; }
-      .nav .links a:not(:last-child) { display: none; }
-      .btn.ghost { margin: 12px 0 0 0; display: inline-block; }
+    @media (max-width: 960px) {
+      .hero .wrap, .two { grid-template-columns: 1fr; }
+      .report { transform: none; max-width: 420px; }
+      .chooser { grid-template-columns: 1fr; margin-top: -40px; }
+      .grid3, .steps, .reviews { grid-template-columns: 1fr; }
+      .trust { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; }
+      .why { padding: 40px 24px; }
+      .nav .links a:not(.keep) { display: none; }
       .sticky { display: block; }
     }
   </style>
 </head>
 <body>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="[Nome da marca] - início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="19" cy="10" rx="2.2" ry="2.8"/></svg>
+        </span>
+        <span>[Nome da marca]</span>
+      </a>
+      <nav class="links" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#como">Como funciona</a>
+        <a href="#confianca">Confiança</a>
+        <a href="#faq">Dúvidas</a>
+        <a class="btn keep" href="#contato">Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="top"></div>
+
   <header class="hero">
     <div class="wrap">
-      <nav class="nav">
-        <span>[Nome da marca]</span>
-        <div class="links"><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></div>
-      </nav>
-      <div class="hero-body">
-        <h1>Seu pet em boas mãos, mesmo quando você não pode estar lá.</h1>
-        <p class="lead">Visitas, passeios e hospedagem em casa, com atenção de verdade e um relatório a cada atendimento.</p>
-        <a class="btn" href="#contato">Quero agendar</a>
-        <a class="btn ghost" href="#servicos">Ver serviços</a>
+      <div class="fade">
+        <span class="eyebrow">Pet sitter em [cidade]</span>
+        <h1>Seu pet feliz, <em>você tranquilo</em>, onde quer que você esteja.</h1>
+        <p class="lead">Visitas, passeios e hospedagem em casa com carinho de verdade, rotina respeitada e um relatório com fotos a cada atendimento.</p>
+        <div class="ctas">
+          <a class="btn" href="#contato">Agendar pelo WhatsApp</a>
+          <a class="btn outline" href="#servicos">Ver serviços</a>
+        </div>
+        <div class="proof">
+          <span>✓ <span class="ph">[seguro, se houver]</span></span>
+          <span>✓ <span class="ph">[verificação de antecedentes, se houver]</span></span>
+          <span>✓ <span class="ph">[primeiros socorros pet, se houver]</span></span>
+        </div>
+      </div>
+
+      <div class="fade" style="animation-delay:.15s" aria-label="Exemplo de relatório enviado ao tutor">
+        <div class="report">
+          <span class="badge-example">Exemplo</span>
+          <div class="report-top">
+            <div class="avatar" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="19" cy="10" rx="2.2" ry="2.8"/></svg>
+            </div>
+            <div>
+              <strong>Relatório de hoje</strong>
+              <small>[Nome do pet] · [horário]</small>
+            </div>
+          </div>
+          <div class="photo">[foto do pet enviada no atendimento]</div>
+          <ul class="checks">
+            <li>Passeio de 30 min <b>✓</b></li>
+            <li>Ração e água <b>✓</b></li>
+            <li>Brincadeira e carinho <b>✓</b></li>
+            <li>Rotina concluída <b>✓</b></li>
+          </ul>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <div class="chooser" aria-label="Escolha um serviço">
-      <a class="chip" href="#contato"><strong>Visita em casa</strong><span>Alimentação e companhia no horário combinado</span></a>
-      <a class="chip" href="#contato"><strong>Passeio</strong><span>Caminhada com calma e segurança</span></a>
-      <a class="chip" href="#contato"><strong>Hospedagem em casa</strong><span>Seu pet dorme com rotina respeitada</span></a>
+      <a class="chip" href="#contato">
+        <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8642c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>
+        <span><strong>Visita em casa</strong><span>Comida, água e companhia no horário combinado</span></span>
+      </a>
+      <a class="chip" href="#contato">
+        <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8642c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l3 3-2 4"/></svg></span>
+        <span><strong>Passeio</strong><span>Caminhada tranquila e gasto de energia</span></span>
+      </a>
+      <a class="chip" href="#contato">
+        <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8642c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z"/></svg></span>
+        <span><strong>Hospedagem em casa</strong><span>Seu pet dorme num ambiente calmo e familiar</span></span>
+      </a>
     </div>
 
     <div class="trust">
-      <div><strong>[X] anos</strong>de experiência com pets</div>
-      <div><strong>[N] tutores</strong>já atendidos</div>
-      <div><strong>[Nota] de 5</strong>nas avaliações dos tutores</div>
+      <div><strong>[X] anos</strong>cuidando de pets</div>
+      <div><strong>[N]+</strong>tutores atendidos</div>
+      <div><strong>[Nota] / 5</strong>avaliação média</div>
+      <div><strong>[N] pets</strong>na família</div>
     </div>
 
     <section id="servicos">
-      <h2>Serviços</h2>
-      <p class="sub">Cada atendimento começa com uma conversa sobre o seu pet.</p>
-      <div class="grid">
-        <div class="card"><h3>Visita em casa</h3><p>Alimentação, água, passeio rápido e companhia no horário combinado.</p><p class="ph">[Preço e duração]</p></div>
-        <div class="card"><h3>Passeio</h3><p>Caminhada com calma, gasto de energia e cuidado com a segurança.</p><p class="ph">[Preço e duração]</p></div>
-        <div class="card"><h3>Hospedagem em casa</h3><p>Seu pet dorme num ambiente tranquilo, com rotina respeitada.</p><p class="ph">[Preço por diária]</p></div>
+      <div class="head">
+        <span class="eyebrow">Serviços</span>
+        <h2>Escolha o cuidado certo</h2>
+        <p class="sub">Cada atendimento começa com uma conversa sobre o seu pet, os hábitos dele e as suas orientações.</p>
+      </div>
+      <div class="grid3">
+        <article class="svc">
+          <div class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e8642c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+          <h3>Visita em casa</h3>
+          <p>Ideal para gatos e pets que ficam bem sozinhos por algumas horas.</p>
+          <ul>
+            <li>Alimentação e água fresca</li>
+            <li>Brincadeira e carinho</li>
+            <li>Atualização com foto</li>
+          </ul>
+          <div class="price"><small><span class="ph">[duração]</span></small><a href="#contato">Quero agendar →</a></div>
+          <div class="price" style="border:0;padding-top:0;margin-top:6px"><small>a partir de <span class="ph">[preço]</span></small></div>
+        </article>
+        <article class="svc">
+          <div class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e8642c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l3 3-2 4"/></svg></div>
+          <h3>Passeio</h3>
+          <p>Caminhadas com calma, cheiros novos e gasto de energia na medida certa.</p>
+          <ul>
+            <li>Passeio individual ou em grupo pequeno</li>
+            <li>Guia de segurança na guia e na rua</li>
+            <li>Relatório do passeio</li>
+          </ul>
+          <div class="price"><small><span class="ph">[duração]</span></small><a href="#contato">Quero agendar →</a></div>
+          <div class="price" style="border:0;padding-top:0;margin-top:6px"><small>a partir de <span class="ph">[preço]</span></small></div>
+        </article>
+        <article class="svc">
+          <div class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e8642c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z"/></svg></div>
+          <h3>Hospedagem em casa</h3>
+          <p>Seu pet dorme na sua casa ou na minha, com a rotina dele preservada.</p>
+          <ul>
+            <li>Passeios e refeições no horário</li>
+            <li>Medicação, se necessário</li>
+            <li>Relatório diário</li>
+          </ul>
+          <div class="price"><small><span class="ph">[duração]</span></small><a href="#contato">Quero agendar →</a></div>
+          <div class="price" style="border:0;padding-top:0;margin-top:6px"><small>a partir de <span class="ph">[preço por diária]</span></small></div>
+        </article>
       </div>
     </section>
 
     <section id="como">
-      <h2>Como funciona</h2>
-      <p class="sub">Simples, do primeiro contato ao relatório.</p>
-      <ol class="steps">
-        <li><strong>Conversamos.</strong> <span class="ph">Você conta sobre o seu pet e a sua rotina.</span></li>
-        <li><strong>Combinamos o serviço.</strong> <span class="ph">Datas, horários e instruções.</span></li>
-        <li><strong>Você recebe o relatório.</strong> <span class="ph">Fotos e notas de cada atendimento.</span></li>
-      </ol>
+      <div class="head">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Do primeiro contato ao relatório</h2>
+        <p class="sub">Simples, sem complicação.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><h3>Conversamos</h3><p>Você conta sobre o seu pet, a rotina e as dúvidas. Sem compromisso.</p></div>
+        <div class="step"><span class="num">2</span><h3>Combinamos</h3><p>Definimos datas, horários, chaves e instruções. Tudo por escrito.</p></div>
+        <div class="step"><span class="num">3</span><h3>Você recebe o relatório</h3><p>Fotos e notas de cada atendimento, para você ficar tranquilo.</p></div>
+      </div>
     </section>
 
-    <section>
-      <div class="guarantee">
-        <div><strong>Tranquilidade garantida.</strong><br><span class="ph">[Descreva a política de garantia, se houver. Não publique uma garantia que ainda não existe.]</span></div>
+    <section id="confianca">
+      <div class="why">
+        <div class="head">
+          <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#fff">Confiança</span>
+          <h2>Cuidado de verdade começa com confiança</h2>
+          <p class="sub">Você deixa a casa e a pessoa mais importante da sua vida aos cuidados de alguém. Por isso, mostramos o que fazemos.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-item">
+            <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div><h3>Seguro e verificação</h3><p><span class="ph">[Descreva o seguro e a verificação de antecedentes, se houver.]</span></p></div>
+          </div>
+          <div class="why-item">
+            <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span>
+            <div><h3>Conversa antes de tudo</h3><p>Antes do primeiro atendimento, eu conheço você e o seu pet.</p></div>
+          </div>
+          <div class="why-item">
+            <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span>
+            <div><h3>Relatório com fotos</h3><p>Cada atendimento termina com foto e notas para você ver como foi.</p></div>
+          </div>
+          <div class="why-item">
+            <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
+            <div><h3>Fale direto comigo</h3><p>Sem intermediários. Tire dúvidas pelo WhatsApp a qualquer momento.</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="avaliacoes">
-      <h2>O que dizem os tutores</h2>
-      <p class="sub">Avaliações reais, publicadas com a permissão de quem as escreveu.</p>
-      <div class="grid">
-        <div class="card review"><p class="ph">[Depoimento de um tutor]</p><small>[Nome], [cidade]</small></div>
-        <div class="card review"><p class="ph">[Depoimento de um tutor]</p><small>[Nome], [cidade]</small></div>
-        <div class="card review"><p class="ph">[Depoimento de um tutor]</p><small>[Nome], [cidade]</small></div>
+      <div class="head">
+        <span class="eyebrow">Avaliações</span>
+        <h2>O que dizem os tutores</h2>
+        <p class="sub">Depoimentos de tutores, publicados com permissão.</p>
       </div>
+      <div class="reviews">
+        <div class="review">
+          <div class="stars" aria-label="5 estrelas">★★★★★</div>
+          <p class="ph">[Depoimento de um tutor]</p>
+          <div class="who"><i>[I]</i><span>[Nome], [cidade]</span></div>
+        </div>
+        <div class="review">
+          <div class="stars" aria-label="5 estrelas">★★★★★</div>
+          <p class="ph">[Depoimento de um tutor]</p>
+          <div class="who"><i>[I]</i><span>[Nome], [cidade]</span></div>
+        </div>
+        <div class="review">
+          <div class="stars" aria-label="5 estrelas">★★★★★</div>
+          <p class="ph">[Depoimento de um tutor]</p>
+          <div class="who"><i>[I]</i><span>[Nome], [cidade]</span></div>
+        </div>
+      </div>
+      <p class="review-note"><span class="ph">[Links para as avaliações no Google, se houver.]</span></p>
     </section>
 
     <section id="faq">
-      <h2>Perguntas frequentes</h2>
-      <p class="sub">Respostas curtas para as dúvidas mais comuns.</p>
-      <details><summary>Como faço para agendar?</summary><p class="ph">[Resposta]</p></details>
-      <details><summary>Quais animais você atende?</summary><p class="ph">[Resposta]</p></details>
-      <details><summary>Como funciona o pagamento?</summary><p class="ph">[Resposta]</p></details>
-      <details><summary>Em quais bairros ou cidades você atende?</summary><p class="ph">[Resposta]</p></details>
+      <div class="two">
+        <div class="area">
+          <span class="eyebrow">Onde atendo</span>
+          <h3>Área de atendimento</h3>
+          <p><span class="ph">[Bairros e cidades atendidos.]</span></p>
+          <h3 style="margin-top:20px">Horário</h3>
+          <p><span class="ph">[Dias e horários de atendimento.]</span></p>
+        </div>
+        <div>
+          <span class="eyebrow">Dúvidas</span>
+          <h2 style="margin-bottom:16px">Perguntas frequentes</h2>
+          <details><summary>Como faço para agendar?</summary><p><span class="ph">[Resposta]</span></p></details>
+          <details><summary>Quais animais você atende?</summary><p><span class="ph">[Resposta]</span></p></details>
+          <details><summary>Como funciona o pagamento?</summary><p><span class="ph">[Resposta]</span></p></details>
+          <details><summary>Meu pet precisa de vacina em dia?</summary><p><span class="ph">[Resposta]</span></p></details>
+        </div>
+      </div>
     </section>
 
     <div class="cta" id="contato">
       <h2>Vamos cuidar do seu pet?</h2>
-      <p>Fale comigo pelo WhatsApp e tire suas dúvidas.</p>
-      <a class="btn" href="#">Chamar no WhatsApp</a>
-      <p class="ph" style="color:#e9dcd0;margin:14px 0 0;">[Telefone, e-mail e cidade de atendimento]</p>
+      <p>Mande uma mensagem e conte um pouco sobre o seu pet.</p>
+      <a class="btn light" href="#">Chamar no WhatsApp</a>
+      <p class="ph">[Telefone, e-mail e cidade de atendimento]</p>
     </div>
   </main>
 
   <div class="sticky"><a class="btn" href="#contato">Agendar pelo WhatsApp</a></div>
 
   <footer>
-    <div class="wrap">© [Ano] [Nome da marca]. Todos os direitos reservados.</div>
+    <div class="wrap">
+      <span>© [Ano] [Nome da marca]. Todos os direitos reservados.</span>
+      <span><a href="#servicos">Serviços</a> · <a href="#faq">Dúvidas</a> · <a href="#contato">Contato</a></span>
+    </div>
   </footer>
 </body>
 </html>
