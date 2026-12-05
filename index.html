@@ -228,6 +228,13 @@
     details p { color: var(--muted); margin: 10px 0 0; }
 
     /* Final CTA */
+    /* Instagram carousel */
+    .ig-track {
+      display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 4px 4px 20px; scrollbar-width: thin;
+    }
+    .ig-item { flex: 0 0 300px; scroll-snap-align: start; }
+    .ig-item blockquote.instagram-media { min-width: 0 !important; width: 100% !important; max-width: 300px !important; margin: 0 !important; }
     .cta {
       margin-top: 88px; background: linear-gradient(135deg, var(--plum), var(--plum-2));
       color: #fff; border-radius: 30px; padding: 56px 28px; text-align: center; position: relative; overflow: hidden;
@@ -434,6 +441,52 @@
       </div>
     </section>
 
+    <section id="instagram">
+      <div class="head">
+        <span class="eyebrow">Instagram</span>
+        <h2>Um dia com a gente</h2>
+        <p class="sub">Passeios e momentos reais. <a href="https://www.instagram.com/marizmpetsitter/" target="_blank" rel="noopener">@marizmpetsitter</a></p>
+      </div>
+      <div class="ig-track" aria-label="Fotos e vídeos do Instagram">
+        <div class="ig-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgfH5f3NRZR/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;padding:0;"><a href="https://www.instagram.com/reel/DgfH5f3NRZR/">Ver no Instagram</a></blockquote>
+        </div>
+        <div class="ig-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgdXX9ShrBM/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;padding:0;"><a href="https://www.instagram.com/reel/DgdXX9ShrBM/">Ver no Instagram</a></blockquote>
+        </div>
+        <div class="ig-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dga1pYFtv9d/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;padding:0;"><a href="https://www.instagram.com/reel/Dga1pYFtv9d/">Ver no Instagram</a></blockquote>
+        </div>
+        <div class="ig-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgN47MHBj7D/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;padding:0;"><a href="https://www.instagram.com/reel/DgN47MHBj7D/">Ver no Instagram</a></blockquote>
+        </div>
+        <div class="ig-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgNDSjItQGJ/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;padding:0;"><a href="https://www.instagram.com/reel/DgNDSjItQGJ/">Ver no Instagram</a></blockquote>
+        </div>
+        <div class="ig-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgNC7eZtm1Q/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;padding:0;"><a href="https://www.instagram.com/reel/DgNC7eZtm1Q/">Ver no Instagram</a></blockquote>
+        </div>
+        <div class="ig-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgNCmtgto4-/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;padding:0;"><a href="https://www.instagram.com/reel/DgNCmtgto4-/">Ver no Instagram</a></blockquote>
+        </div>
+        <div class="ig-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgLQXKyhbhF/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;padding:0;"><a href="https://www.instagram.com/reel/DgLQXKyhbhF/">Ver no Instagram</a></blockquote>
+        </div>
+        <div class="ig-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgI2FW_Bf34/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;padding:0;"><a href="https://www.instagram.com/reel/DgI2FW_Bf34/">Ver no Instagram</a></blockquote>
+        </div>
+        <div class="ig-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgI1ajPB7My/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;padding:0;"><a href="https://www.instagram.com/reel/DgI1ajPB7My/">Ver no Instagram</a></blockquote>
+        </div>
+        <div class="ig-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgBSDtsB6F2/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;padding:0;"><a href="https://www.instagram.com/reel/DgBSDtsB6F2/">Ver no Instagram</a></blockquote>
+        </div>
+        <div class="ig-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgALBhJtS8f/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;padding:0;"><a href="https://www.instagram.com/reel/DgALBhJtS8f/">Ver no Instagram</a></blockquote>
+        </div>
+      </div>
+    </section>
+
     <section id="avaliacoes">
       <div class="head">
         <span class="eyebrow">Avaliações</span>
@@ -494,5 +547,6 @@
       <span><a href="#servicos">Serviços</a> · <a href="#faq">Dúvidas</a> · <a href="#contato">Contato</a></span>
     </div>
   </footer>
+  <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
