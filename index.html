@@ -198,8 +198,13 @@
     .why-item p { margin: 0; color: rgba(255,255,255,.78); font-size: .97rem; }
 
     /* Reviews */
-    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    /* Reviews carousel: 3 cards visible on desktop, swipe/scroll to see the rest */
+    .reviews {
+      display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 4px 4px 20px; scrollbar-width: thin;
+    }
     .review {
+      flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start;
       background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow);
     }
     .stars { color: var(--coral); letter-spacing: 2px; margin-bottom: 10px; font-size: 1.05rem; }
@@ -261,7 +266,8 @@
       .hero .wrap, .two { grid-template-columns: 1fr; }
       .report { transform: none; max-width: 420px; }
       .chooser { grid-template-columns: 1fr; margin-top: -40px; }
-      .grid3, .steps, .reviews { grid-template-columns: 1fr; }
+      .grid3, .steps { grid-template-columns: 1fr; }
+      .review { flex-basis: 82%; }
       .trust { grid-template-columns: repeat(2, 1fr); }
       .why-grid { grid-template-columns: 1fr; }
       .why { padding: 40px 24px; }
@@ -493,7 +499,7 @@
         <h2>O que dizem os tutores</h2>
         <p class="sub">Avaliações públicas de tutores no Google.</p>
       </div>
-      <div class="reviews">
+      <div class="reviews" aria-label="Avaliações do Google">
         <div class="review">
           <div class="stars" aria-label="5 estrelas">★★★★★</div>
           <p>“Depois que conheci a Mari não tem como deixar a nossa Titica com outra pessoa… Muito feliz com a dedicação ❤️🐶”</p>
