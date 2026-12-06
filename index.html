@@ -326,6 +326,29 @@
     .care { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 8px 0 4px; }
     .care h4 { margin: 0 0 6px; font-size: 1rem; }
     @media (max-width: 640px) { .care { grid-template-columns: 1fr; } }
+    .hero-photo { width: 100%; max-width: 440px; height: auto; border-radius: var(--radius); box-shadow: 0 30px 60px rgba(36, 54, 72, .16); margin: 0 auto; }
+    @media (max-width: 640px) {
+      .hero { padding: 36px 0 44px; }
+      .hero .wrap { gap: 28px; }
+      .hero-photo { max-width: 250px; }
+      .hero .lead { font-size: 1.02rem; margin-bottom: 22px; }
+      section { padding-top: 56px; }
+      .head { margin-bottom: 24px; }
+      .svc { padding: 22px; }
+      .svc .price { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .steps { gap: 12px; }
+      .step { padding: 20px; }
+      .why { padding: 32px 20px; border-radius: 24px; }
+      .why-grid { gap: 12px; }
+      .why-item { padding: 16px; }
+      details { padding: 14px 16px; }
+      footer { margin-top: 40px; }
+      .cta { padding: 40px 20px; }
+      .care { gap: 4px 16px; grid-template-columns: 1fr 1fr; }
+      .care ul { padding-left: 16px; margin: 0; }
+      .care li { font-size: .88rem; line-height: 1.35; margin-bottom: 6px; }
+      .care h4 { font-size: .95rem; }
+    }
   </style>
 </head>
 <body>
@@ -363,39 +386,18 @@
         </div>
       </div>
 
-      <div class="fade" style="animation-delay:.15s" aria-label="Exemplo de relatório enviado ao tutor">
-        <div class="report">
-          <span class="badge-example">Exemplo</span>
-          <div class="report-top">
-            <div class="avatar" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="19" cy="10" rx="2.2" ry="2.8"/></svg>
-            </div>
-            <div>
-              <strong>Relatório de hoje</strong>
-              <small>Pet de exemplo · 10:00</small>
-            </div>
-          </div>
-          <div class="photo">Foto do atendimento (exemplo)</div>
-          <ul class="checks">
-            <li>Alimentação conforme orientação <b>✓</b></li>
-            <li>Troca de água fresca <b>✓</b></li>
-            <li>Brincadeira e carinho <b>✓</b></li>
-            <li>Foto enviada ao tutor <b>✓</b></li>
-          </ul>
-        </div>
+      <div class="fade" style="animation-delay:.15s">
+        <img class="hero-photo" src="mari.jpg" alt="Mari Pet Sitter com cães e um gato" width="482" height="481">
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <section id="sobre">
-      <div class="two">
-        <div class="about-photo"><img src="mari.jpg" alt="Mari Pet Sitter com cães e um gato" width="482" height="481" loading="lazy"></div>
-        <div>
-          <span class="eyebrow">Sobre a Mari</span>
-          <h2>Cada pet recebe cuidado como se fosse meu</h2>
-          <p class="sub">Atendo na zona leste de São Paulo, com atenção e responsabilidade em cada visita.</p>
-        </div>
+      <div class="head">
+        <span class="eyebrow">Sobre a Mari</span>
+        <h2>Cada pet recebe cuidado como se fosse meu</h2>
+        <p class="sub">Atendo na zona leste de São Paulo, com atenção e responsabilidade em cada visita.</p>
       </div>
     </section>
 
