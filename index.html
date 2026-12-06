@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="-WUuLJwjJUBt9A0zar3NoBujkBfdK6_YeDo3seOSmNw">
   <title>Pet sitter na zona leste de SP | Mari Pet Sitter</title>
   <link rel="icon" href="logo.png" type="image/png">
-  <meta name="description" content="Mari Pet Sitter, na zona leste de São Paulo: visitas, passeios e hospedagem em casa, com relatório com fotos a cada atendimento.">
+  <meta name="description" content="Mari Pet Sitter, petsitter na zona leste de São Paulo: visitas com carinho para cães e gatos, com fotos e vídeos enviados ao tutor.">
   <link rel="canonical" href="https://marizmpetsitter.com.br/">
   <meta name="theme-color" content="#243648">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mari Pet Sitter">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Pet sitter na zona leste de SP | Mari Pet Sitter">
-  <meta property="og:description" content="Mari Pet Sitter, na zona leste de São Paulo: visitas, passeios e hospedagem em casa, com relatório com fotos a cada atendimento.">
+  <meta property="og:description" content="Mari Pet Sitter, petsitter na zona leste de São Paulo: visitas com carinho para cães e gatos, com fotos e vídeos enviados ao tutor.">
   <meta property="og:url" content="https://marizmpetsitter.com.br/">
   <meta property="og:image" content="https://marizmpetsitter.com.br/mari.jpg">
   <meta property="og:image:alt" content="Mari Pet Sitter com cães e um gato">
@@ -25,7 +25,7 @@
   "@id": "https://marizmpetsitter.com.br/#negocio",
   "name": "Mari Pet Sitter",
   "alternateName": "Marizmpetsitter",
-  "description": "Mari Pet Sitter, na zona leste de São Paulo: visitas, passeios e hospedagem em casa, com relatório com fotos a cada atendimento.",
+  "description": "Mari Pet Sitter, petsitter na zona leste de São Paulo: visitas com carinho para cães e gatos, com fotos e vídeos enviados ao tutor.",
   "url": "https://marizmpetsitter.com.br/",
   "logo": "https://marizmpetsitter.com.br/logo.png",
   "image": "https://marizmpetsitter.com.br/mari.jpg",
@@ -47,32 +47,9 @@
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Serviços para pets",
+    "name": "Petsitter",
     "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Visita em casa",
-          "description": "Alimentação, água e companhia no horário combinado, com atualização com foto."
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Passeio",
-          "description": "Passeio de 30 minutos, individual ou em grupo pequeno, com relatório."
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Hospedagem em casa",
-          "description": "Pet dorme em ambiente calmo e familiar, com rotina preservada e relatório diário."
-        }
-      }
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Petsitter (visitas em casa para cães e gatos)", "description": "Cuidado de cães e gatos durante a visita, com fotos e vídeos enviados ao tutor."}, "priceSpecification": {"@type": "PriceSpecification", "price": "70", "priceCurrency": "BRL", "minPrice": "70"}}
     ]
   }
 }
@@ -345,6 +322,10 @@
       .nav .links a:not(.keep) { display: none; }
       .sticky { display: block; }
     }
+    .svc-solo { max-width: 680px; margin: 0 auto; }
+    .care { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 8px 0 4px; }
+    .care h4 { margin: 0 0 6px; font-size: 1rem; }
+    @media (max-width: 640px) { .care { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -372,7 +353,7 @@
       <div class="fade">
         <span class="eyebrow">Pet sitter na zona leste de São Paulo</span>
         <h1>Seu pet feliz, <em>você tranquilo</em>, onde quer que você esteja.</h1>
-        <p class="lead">Visitas, passeios e hospedagem em casa com carinho de verdade, rotina respeitada e um relatório com fotos a cada atendimento.</p>
+        <p class="lead">Petsitter na sua casa para cães e gatos, com carinho de verdade, rotina respeitada e fotos e vídeos enviados a cada visita.</p>
         <div class="ctas">
           <a class="btn" href="#contato">Agendar pelo WhatsApp</a>
           <a class="btn outline" href="#servicos">Ver serviços</a>
@@ -396,10 +377,10 @@
           </div>
           <div class="photo">Foto do atendimento (exemplo)</div>
           <ul class="checks">
-            <li>Passeio de 30 min <b>✓</b></li>
-            <li>Ração e água <b>✓</b></li>
+            <li>Alimentação conforme orientação <b>✓</b></li>
+            <li>Troca de água fresca <b>✓</b></li>
             <li>Brincadeira e carinho <b>✓</b></li>
-            <li>Rotina concluída <b>✓</b></li>
+            <li>Foto enviada ao tutor <b>✓</b></li>
           </ul>
         </div>
       </div>
@@ -407,75 +388,53 @@
   </header>
 
   <main class="wrap">
-    <div class="chooser" aria-label="Escolha um serviço">
-      <a class="chip" href="#contato">
-        <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f8f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>
-        <span><strong>Visita em casa</strong><span>Comida, água e companhia no horário combinado</span></span>
-      </a>
-      <a class="chip" href="#contato">
-        <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f8f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l3 3-2 4"/></svg></span>
-        <span><strong>Passeio</strong><span>Caminhada tranquila e gasto de energia</span></span>
-      </a>
-      <a class="chip" href="#contato">
-        <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f8f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z"/></svg></span>
-        <span><strong>Hospedagem em casa</strong><span>Seu pet dorme num ambiente calmo e familiar</span></span>
-      </a>
-    </div>
-
-
     <section id="sobre">
       <div class="two">
         <div class="about-photo"><img src="mari.jpg" alt="Mari Pet Sitter com cães e um gato" width="482" height="481" loading="lazy"></div>
         <div>
           <span class="eyebrow">Sobre a Mari</span>
           <h2>Cada pet recebe cuidado como se fosse meu</h2>
-          <p class="sub">Atendo na zona leste de São Paulo, com atenção e responsabilidade em cada visita, passeio ou diária.</p>
+          <p class="sub">Atendo na zona leste de São Paulo, com atenção e responsabilidade em cada visita.</p>
         </div>
       </div>
     </section>
 
     <section id="servicos">
       <div class="head">
-        <span class="eyebrow">Serviços</span>
-        <h2>Escolha o cuidado certo</h2>
-        <p class="sub">Cada atendimento começa com uma conversa sobre o seu pet, os hábitos dele e as suas orientações.</p>
+        <span class="eyebrow">Serviço</span>
+        <h2>Petsitter na sua casa</h2>
+        <p class="sub">Visitas com carinho e rotina respeitada, para cães e gatos.</p>
       </div>
-      <div class="grid3">
+      <div class="svc-solo">
         <article class="svc">
           <div class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2f8f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
-          <h3>Visita em casa</h3>
-          <p>Ideal para gatos e pets que ficam bem sozinhos por algumas horas.</p>
-          <ul>
-            <li>Alimentação e água fresca</li>
-            <li>Brincadeira e carinho</li>
-            <li>Atualização com foto</li>
-          </ul>
-          <div class="price"><small>Visita de 1 hora</small><a href="#contato">Quero agendar →</a></div>
-          <div class="price" style="border:0;padding-top:0;margin-top:6px"><small>a partir de <strong>R$ 100</strong></small></div>
-        </article>
-        <article class="svc">
-          <div class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2f8f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l3 3-2 4"/></svg></div>
-          <h3>Passeio</h3>
-          <p>Caminhadas com calma, cheiros novos e gasto de energia na medida certa.</p>
-          <ul>
-            <li>Passeio individual ou em grupo pequeno</li>
-            <li>Guia de segurança na guia e na rua</li>
-            <li>Relatório do passeio</li>
-          </ul>
-          <div class="price"><small>Passeio de 30 minutos</small><a href="#contato">Quero agendar →</a></div>
-          <div class="price" style="border:0;padding-top:0;margin-top:6px"><small>a partir de <strong>R$ 30</strong></small></div>
-        </article>
-        <article class="svc">
-          <div class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2f8f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z"/></svg></div>
-          <h3>Hospedagem em casa</h3>
-          <p>Seu pet dorme na sua casa ou na minha, com a rotina dele preservada.</p>
-          <ul>
-            <li>Passeios e refeições no horário</li>
-            <li>Medicação, se necessário</li>
-            <li>Relatório diário</li>
-          </ul>
-          <div class="price"><small>Por diária</small><a href="#contato">Quero agendar →</a></div>
-          <div class="price" style="border:0;padding-top:0;margin-top:6px"><small>a partir de <strong>R$ 140 por diária</strong></small></div>
+          <h3>Petsitter</h3>
+          <p>Cuidado completo do seu pet durante a visita, do jeito que ele já está acostumado.</p>
+          <div class="care">
+            <div>
+              <h4>🐾 Cães</h4>
+              <ul>
+                <li>Alimentação conforme orientação do tutor</li>
+                <li>Troca de água fresca</li>
+                <li>Passeio para necessidades e exercícios</li>
+                <li>Brincadeiras e atividades</li>
+                <li>Higienização do local das necessidades</li>
+                <li>Companhia, carinho e atenção</li>
+                <li>Fotos e vídeos enviados ao tutor</li>
+              </ul>
+            </div>
+            <div>
+              <h4>🐱 Gatos</h4>
+              <ul>
+                <li>Alimentação e água fresca</li>
+                <li>Limpeza da caixa de areia</li>
+                <li>Brincadeiras e enriquecimento ambiental</li>
+                <li>Companhia e carinho respeitando o espaço do gato</li>
+                <li>Fotos e vídeos durante as visitas</li>
+              </ul>
+            </div>
+          </div>
+          <div class="price"><small>a partir de <strong>R$ 70</strong></small><a href="#contato">Quero agendar →</a></div>
         </article>
       </div>
       <p class="review-note">Valores de referência, sujeitos a alteração. Confirme antes de agendar.</p>
@@ -522,7 +481,7 @@
       <div class="head">
         <span class="eyebrow">Instagram</span>
         <h2>Um dia com a gente</h2>
-        <p class="sub">Passeios e momentos reais. <a href="https://www.instagram.com/marizmpetsitter/" target="_blank" rel="noopener">@marizmpetsitter</a></p>
+        <p class="sub">Momentos reais com os pets. <a href="https://www.instagram.com/marizmpetsitter/" target="_blank" rel="noopener">@marizmpetsitter</a></p>
       </div>
       <div class="ig-track" aria-label="Fotos e vídeos do Instagram">
         <div class="ig-item">
