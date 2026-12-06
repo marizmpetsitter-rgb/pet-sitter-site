@@ -1,6 +1,6 @@
 # Mari Pet Sitter
 
-> Petsitter na zona leste de São Paulo. Visitas com carinho para cães e gatos na casa do pet, com fotos e vídeos enviados ao tutor.
+> Petsitter na zona leste de São Paulo, no Jardim Anália Franco, Tatuapé e Vila Formosa. Visitas com carinho para cães e gatos na casa do pet, com fotos e vídeos enviados ao tutor.
 
 ## Serviço
 
@@ -15,4 +15,7 @@
 
 ## Páginas
 
-- https://marizmpetsitter.com.br/ : página principal, com o serviço de petsitter, como funciona, avaliações e perguntas frequentes.
+- https://marizmpetsitter.com.br/ : página principal, com o serviço de petsitter, como funciona, avaliações e contato.
+- https://marizmpetsitter.com.br/petsitter-tatuape/ : petsitter no Tatuapé.
+- https://marizmpetsitter.com.br/petsitter-analia-franco/ : petsitter no Jardim Anália Franco.
+- https://marizmpetsitter.com.br/petsitter-vila-formosa/ : petsitter na Vila Formosa.
